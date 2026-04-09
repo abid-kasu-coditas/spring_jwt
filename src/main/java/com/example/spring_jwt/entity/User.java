@@ -40,19 +40,12 @@ public class User implements UserDetails {
     @Builder.Default
     private boolean enabled=true;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "user_role",joinColumns = @JoinColumn(name = "user_id"))
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role")
-    @Builder.Default
-     private Set<Role> roles = new HashSet<>();
+    private String role;
 
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return roles.stream()
-                .map(role -> new SimpleGrantedAuthority(role.name()))
-                .toList();
+        return  List.of(new SimpleGrantedAuthority(role));
      }
 
     @Override
