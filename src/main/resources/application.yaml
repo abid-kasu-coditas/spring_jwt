@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: spring_jwt
+  profiles:
+    active: dev

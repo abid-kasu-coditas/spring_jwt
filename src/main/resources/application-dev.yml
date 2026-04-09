@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/ssDb?createDatabaseIfNotExist=true
+    username: root
+    password: coditas
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+jwt:
+  secret: Y2hhbmdlLXRoaXMtdG8tYS1yZWFsLXNlY3JldC1rZXktaW4tcHJvZHVjdGlvbiEh
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000
